@@ -156,15 +156,15 @@ The linked project page says a lot:
 > CPS is not CSS and this name conveys that you can't use the properties that you know from CSS. However the syntax is very much the same and in fact we use a CSS Parser program to read CPS.
 >
 > How CPS is similar to CSS:
-> - CSS *syntax* means you can write CPS in a familiar way, with a familiar way of thinking
-> - CSS *selectors* allow us to specify rules for a set of elements, or for just one distinct element
-> - CSS *cascading* so that when more than one rule can apply to an element, the most specific one wins
+> - CSS **syntax** means you can write CPS in a familiar way, with a familiar way of thinking
+> - CSS **selectors** allow us to specify rules for a set of elements, or for just one distinct element
+> - CSS **cascading** so that when more than one rule can apply to an element, the most specific one wins
 >
 > How CPS is not like CSS:
-> - CSS *properties* are different, as we have our own structure, MOM
-> - CSS *media-queries* are different, with our own @-rules
-> - CSS *selectors* are only partially available today, so selecting the glyph after the glyph 'a' with glyph#a + glyph is not yet possible
-> - You can define CPS properties with CPS - it is *self-extensible*!
+> - CSS **properties** are different, as we have our own structure, MOM
+> - CSS **media-queries** are different, with our own @-rules
+> - CSS **selectors** are only partially available today, so selecting the glyph after the glyph 'a' with `glyph#a + glyph` is not yet possible
+> - You can define CPS properties with CPS - it is **self-extensible**!
 >
 >Why is this a good thing?
 > - If you know CSS, you will feel comfortable with CPS
