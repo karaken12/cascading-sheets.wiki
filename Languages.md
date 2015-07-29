@@ -1,6 +1,6 @@
 # Languages with CSS-like syntax and rules
 
-Presented as an incomplete list, with my observations about their similarity and difference to CSS.
+Presented as an incomplete list, with observations about their similarity and difference to CSS.
 
 ## Cascading Attribute Sheets
 Tab's [Cascading Attribute Sheets proposal](https://lists.w3.org/Archives/Public/public-webapps/2012JulSep/0508.html)
