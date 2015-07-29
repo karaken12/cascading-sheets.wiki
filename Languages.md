@@ -5,6 +5,27 @@ Presented as an incomplete list, with my observations about their similarity and
 ## Cascading Attribute Sheets
 Tab's [Cascading Attribute Sheets proposal](https://lists.w3.org/Archives/Public/public-webapps/2012JulSep/0508.html)
 
+Also a [blog entry](http://www.xanthir.com/blog/b4K_0).
+
+### Special syntax
+Not much different to CSS:
+> The basic grammar of CAS is identical to CSS. Your attribute sheet contains rules,
+> composed of selectors, curly braces, and declarations
+
+Selectors are CSS selectors. Keys consist of "any attribute name"; values all have the same form: `<string> | <number> | <dimension> | <ident> | <hash> | <special-values>`, where `special-values` are one of `!on`, `!off`, or `!initial`. Specificity rules are respected. Additionally, allowing CSS Conditionals has been proposed.
+
+### Example
+    video {
+      preload: metadata;
+    }
+    #content video {
+      preload: auto;
+    }
+
+### Notes
+- Not currently implemented anywhere.
+- Suggested that this is run once per element (i.e. when they are inserted into the DOM) rather than re-evaluated whenever the DOM is mutated, due to dependency loops.
+
 ## CartoCSS
 [CartoCSS](https://www.mapbox.com/tilemill/docs/manual/carto/), discussed in the NYC F2F
 
