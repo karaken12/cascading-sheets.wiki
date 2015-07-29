@@ -148,6 +148,50 @@ inline-code : @code { }
 ## Metapolator Cascading Properties Sheets
 [Metapolator Cascading Properties Sheets](https://github.com/metapolator/metapolator/wiki/cascading-properties-sheets)
 
+### Summary
+Metapolator is a "parametric font tool" for creating fonts; Cascading Properties Sheets are used to define the fonts (?).
+
+### Syntax
+The linked project page says a lot:
+> CPS is not CSS and this name conveys that you can't use the properties that you know from CSS. However the syntax is very much the same and in fact we use a CSS Parser program to read CPS.
+>
+> How CPS is similar to CSS:
+> - CSS *syntax* means you can write CPS in a familiar way, with a familiar way of thinking
+> - CSS *selectors* allow us to specify rules for a set of elements, or for just one distinct element
+> - CSS *cascading* so that when more than one rule can apply to an element, the most specific one wins
+>
+> How CPS is not like CSS:
+> - CSS *properties* are different, as we have our own structure, MOM
+> - CSS *media-queries* are different, with our own @-rules
+> - CSS *selectors* are only partially available today, so selecting the glyph after the glyph 'a' with glyph#a + glyph is not yet possible
+> - You can define CPS properties with CPS - it is *self-extensible*!
+>
+>Why is this a good thing?
+> - If you know CSS, you will feel comfortable with CPS
+> - CPS has broad possibilities, so we hope other applications can use it
+
+### Example
+Note: I'm not entirely sure which parts of this are actually a part of CPS, and which are there to show how it ignores unrecognised commands.
+```
+body {
+    background-color /*property comment*/:  #fff;
+    margin:  0 auto;
+    filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='a.png',sizingMethod='scale');
+}
+
+/* And a comment */
+
+strange>.selector/* selector comment 
+ with linebreak */,
+and another onemissing.delim > {
+    any-param:  unheard-of(style + css);
+    /* a comment within a block */
+    another-one: /*this param has a comment*/  def-unheard-of(style + css);
+}
+
+@media whatever{ hi{name:val} }
+```
+
 ## SVG / CSS
 > SVG’s flavor of CSS could be considered one such language
 
