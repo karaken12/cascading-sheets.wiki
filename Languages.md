@@ -29,6 +29,74 @@ Selectors are CSS selectors. Keys consist of "any attribute name"; values all ha
 ## CartoCSS
 [CartoCSS](https://www.mapbox.com/tilemill/docs/manual/carto/), discussed in the NYC F2F
 
+While that link appears depreciated, it seems the language is still [alive and well](https://www.mapbox.com/guides/style-quickstart/) in the new product.
+
+[Documentation](https://github.com/mapbox/carto/blob/master/docs/latest.md)
+
+### Syntax
+Superficially similar to CSS, CartoCSS seems to have quite different semantics.
+Some of the differences are listed below.
+
+Selectors consist of a layer name and an attachment name (if missing, a default attachment is assumed). They may include attribute selectors. e.g. `#layer[zoom>=10]`; `#water[class='lake']`. They may also be class names, e.g. `.roads` (this is advanced usage, apparently!)
+
+Keys and values are specialised, but are very CSS-like.
+
+### Examples
+```
+#building[zoom>=16] {
+  building-fill: #eee;
+  building-fill-opacity: 0.9;
+  building-height: 4;
+}
+```
+```
+#layer {
+   line-color: #C00;
+   line-width: 1;
+}
+
+#layer::glow {
+   line-color: #0AF;
+   line-opacity: 0.5;
+   line-width: 4;
+}
+```
+```
+#layer {
+  ::outline {
+    line-width: 6;
+    line-color: black;
+  }
+  ::inline {
+    line-width: 2;
+    line-color: white;
+  }
+}
+```
+```
+#landuse[zoom>=7] {
+  [class='pitch'] {
+    polygon-fill: #fff; // all pitches will be white when zoom level is >= 7
+  }
+  [class='park'],
+  [class='school'] {
+    polygon-fill: #f00; // all parks and schools will be red when zoom level is >= 7
+  }
+  [class='cemetery'] {
+    polygon-fill: #000; // all cemeteries will be black when zoom level is >= 7
+  }
+}
+```
+
+### Notes
+Some notable differences from CSS
+- _attachments_ allow arbitrary subdivision of layers. The syntax is either `#layer::attachmentname { ... }` or `#layer{ ::attachmentname { ... } }`. This is somewhat reminiscent of e.g. `::before` and `::after`, but with arbitrarially defined names. There are other instances of the latter kind of syntax that make me think it should be considered like a preprocessor.
+- _instances_ are like attachments, but apply at a property level. The syntax for them is `instancename/propertyname: propertyvalue;`.
+ - I'm not entirely sure what the difference is, or why you would prefer one over the other.
+- declaration order of different properties is important. For example, if a `polygon-fill` is specified before or after a `line-width` will determine whether the line is drawn on top of or underneath the fill.
+- variables are allowed; the syntax for declaration is `@varname: value;` and the use is `property: @varname;`. This is more like preprocessor variables than the CSS Variables spec.
+- _data field references_ can pull data from the layer, and have the syntax `property: [data_field_name];`. **TODO: is this allowed in any property, or just `text-name`?** A more complex example: `text-name: [name_en] + ' (' + [type] + ')';` might produce a label of `H&M (Clothes)`.
+
 ## Ulysses Style Sheets
 [Ulysses Style Sheets](http://www.ulyssesapp.com/styles/ulss-reference/artists.html)
 
