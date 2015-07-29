@@ -7,7 +7,10 @@ Tab's [Cascading Attribute Sheets proposal](https://lists.w3.org/Archives/Public
 
 Also a [blog entry](http://www.xanthir.com/blog/b4K_0).
 
-### Special syntax
+### Summary
+A proposal to add attributes to elements in an HTML document (in the browser) by use of "attribute sheets".
+
+### Syntax
 Not much different to CSS:
 > The basic grammar of CAS is identical to CSS. Your attribute sheet contains rules,
 > composed of selectors, curly braces, and declarations
@@ -32,6 +35,9 @@ Selectors are CSS selectors. Keys consist of "any attribute name"; values all ha
 While that link appears depreciated, it seems the language is still [alive and well](https://www.mapbox.com/guides/style-quickstart/) in the new product.
 
 [Documentation](https://github.com/mapbox/carto/blob/master/docs/latest.md)
+
+### Summary
+A styling language to specify how to display map data.
 
 ### Syntax
 Superficially similar to CSS, CartoCSS seems to have quite different semantics.
@@ -99,6 +105,45 @@ Some notable differences from CSS
 
 ## Ulysses Style Sheets
 [Ulysses Style Sheets](http://www.ulyssesapp.com/styles/ulss-reference/artists.html)
+
+### Summary
+A system to style generated PDF and DOCX documents.
+
+### Syntax
+Selectors are mostly element names, with a couple of special "generic selectors", along with some relative selectors and pseudoclasses (both similar to CSS).
+
+Also contains variables (which behave like preprocessor variables, not the CSS Variables spec) and mixins.
+
+### Examples
+```
+heading-all {
+  font-family:    "Zapfino"
+}
+
+heading-1 {
+    font-size:      33pt
+}
+
+heading-2 {
+  font-size:      22pt
+}
+```
+```
+$light-grey = #eeeeee
+
+inline-mark { background-color: $light-grey; }
+inline-annotation { background-color: $light-grey; }
+```
+```
+@code { 
+    font-face:   "Menlo"; 
+    font-weight: normal;
+    font-slant:  normal;
+}
+
+block-code : @code { }
+inline-code : @code { }
+```
 
 ## Metapolator Cascading Properties Sheets
 [Metapolator Cascading Properties Sheets](https://github.com/metapolator/metapolator/wiki/cascading-properties-sheets)
