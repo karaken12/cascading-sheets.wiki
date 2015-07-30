@@ -256,3 +256,12 @@ Used by Opera (still?) for surfacing hyperlink data to users, e.g. in WML docume
 
 ### Syntax
 Selectors seem to be as in CSS. Properties have a microsyntax, as usual. Of note are the functions `attr()` (as proposed for CSS), `next-attr()` (similar, but applies to siblings), and the function `found-in()`, which takes a _selector_ as a parameter.
+
+### Examples
+```
+reference { link: attr(href) }
+reference:before { content: attr(title) }
+```
+```
+title { link: found-in(link) }
+```
