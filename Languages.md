@@ -222,13 +222,31 @@ apache, css, js, php, python, ruby, tag, sourcecode, source {
 ## Cascading Tree Sheets
 [Cascading Tree Sheets](http://edwardbenson.com/papers/www2013-cascading-tree-sheets.pdf), research project
 
-# STTS
+## Simple Tree Transformation Sheets
 Daniel’s ancient [STTS proposal](http://www.w3.org/TR/NOTE-STTS3)
 
-# Other
+### Syntax
+Selectors are very similar to CSS, but "without pseudo-elements" and with some additional pseudo-classes (which actually look a lot like some of the more modern psudo-classes we have now, like `:first-of-type`). It also has a combinator `-` (which exists in CSS 3 as `~`), a modifier called `:selected()` which can be used like a parent selector, and a content selector `[[ ... ]]` to match textual content.
+
+Keys and values are specified similarly to CSS, and the syntax is similar, but the actual rules are quite different. Of note, the "order of declarations matters : first read, first applied".
+
+### Examples
+```
+BODY {
+        modify-context : ^[BGCOLOR]^[TEXT] ;
+        add-style : "background-color : " attr(bgcolor) ;
+        add-style : "color : " attr(text) ;
+       }
+A { modify-context : [TITLE=content()] }
+```
+```
+H1 { modify-context : HR + :selected() + HR }
+```
+
+## Other
 > I’ve been in the middle of several discussions about more such languages
 > (both in the industry/standards world, as well as in academia),
 > though not all have produced something I can publicly link to.
 
-# Clink
+## Clink
 [Clink](http://people.opera.com/howcome/2000/css3/clink-nov-6.html)
