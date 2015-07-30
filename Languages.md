@@ -250,3 +250,9 @@ H1 { modify-context : HR + :selected() + HR }
 
 ## Clink
 [Clink](http://people.opera.com/howcome/2000/css3/clink-nov-6.html)
+
+### Summary
+Used by Opera (still?) for surfacing hyperlink data to users, e.g. in WML documents.
+
+### Syntax
+Selectors seem to be as in CSS. Properties have a microsyntax, as usual. Of note are the functions `attr()` (as proposed for CSS), `next-attr()` (similar, but applies to siblings), and the function `found-in()`, which takes a _selector_ as a parameter.
