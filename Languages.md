@@ -198,6 +198,27 @@ and another onemissing.delim > {
 ## Text editor themes
 Many text editors use a CSS-like syntax for styling themes, e.g. http://wiki.macrabbit.com/SyntaxThemes/
 
+### Syntax
+> Espresso syntax themes are CSS files with some special comment metadata
+
+Also has a special selector `:document-base` (which seems similar in function to `:root`), and defines some non-CSS properties (with normal CSS syntax).
+
+### Examples
+```
+:document-base {
+    color: #000000;
+    background-color: #FFFFFF;
+    insertion-point-color: #000000;
+    selection-background-color: default;
+    current-line-background-color: #fff8dd;
+}
+```
+```
+apache, css, js, php, python, ruby, tag, sourcecode, source {
+    spell-check: disabled;
+}
+```
+
 ## Cascading Tree Sheets
 [Cascading Tree Sheets](http://edwardbenson.com/papers/www2013-cascading-tree-sheets.pdf), research project
 
