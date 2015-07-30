@@ -225,6 +225,9 @@ apache, css, js, php, python, ruby, tag, sourcecode, source {
 ## Simple Tree Transformation Sheets
 Daniel’s ancient [STTS proposal](http://www.w3.org/TR/NOTE-STTS3)
 
+### Summary
+A transformation language, similar to XSLT. Originally proposed to allow easy migration from style-containing HTML markup to 'clean', semantic HTML.
+
 ### Syntax
 Selectors are very similar to CSS, but "without pseudo-elements" and with some additional pseudo-classes (which actually look a lot like some of the more modern psudo-classes we have now, like `:first-of-type`). It also has a combinator `-` (which exists in CSS 3 as `~`), a modifier called `:selected()` which can be used like a parent selector, and a content selector `[[ ... ]]` to match textual content.
 
@@ -243,11 +246,6 @@ A { modify-context : [TITLE=content()] }
 H1 { modify-context : HR + :selected() + HR }
 ```
 
-## Other
-> I’ve been in the middle of several discussions about more such languages
-> (both in the industry/standards world, as well as in academia),
-> though not all have produced something I can publicly link to.
-
 ## Clink
 [Clink](http://people.opera.com/howcome/2000/css3/clink-nov-6.html)
 
@@ -265,3 +263,8 @@ reference:before { content: attr(title) }
 ```
 title { link: found-in(link) }
 ```
+
+## Other
+> I’ve been in the middle of several discussions about more such languages
+> (both in the industry/standards world, as well as in academia),
+> though not all have produced something I can publicly link to.
